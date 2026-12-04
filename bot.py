@@ -120,11 +120,13 @@ WELCOME = (
 )
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.effective_message.reply_text(
-        WELCOME,
-        parse_mode=ParseMode.HTML,
-        reply_markup=home_keyboard(),
-    )
+    with open("de974561-e15e-47fb-9689-567ad79e05ed.jpeg", "rb") as photo:
+        await update.effective_message.reply_photo(
+            photo=photo,
+            caption=WELCOME,
+            parse_mode=ParseMode.HTML,
+            reply_markup=home_keyboard(),
+        )
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = (
@@ -142,11 +144,16 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     data = query.data or ""
 
     if data == "home":
-        await query.edit_message_text(
-            WELCOME,
-            parse_mode=ParseMode.HTML,
-            reply_markup=home_keyboard(),
-        )
+        chat_id = query.message.chat_id
+        await query.message.delete()
+        with open("de974561-e15e-47fb-9689-567ad79e05ed.jpeg", "rb") as photo:
+            await context.bot.send_photo(
+                chat_id=chat_id,
+                photo=photo,
+                caption=WELCOME,
+                parse_mode=ParseMode.HTML,
+                reply_markup=home_keyboard(),
+            )
         return
 
     if data == "fact":
