@@ -83,6 +83,7 @@ FACTS = [
 
 def home_keyboard():
     return InlineKeyboardMarkup([
+        [InlineKeyboardButton("Gabung Sekarang", url="https://wde.la/bu5tg")],
         [
             InlineKeyboardButton("📜 History", callback_data="section:history"),
             InlineKeyboardButton("👤 Players", callback_data="section:players"),
@@ -109,12 +110,13 @@ def section_keyboard(section, page):
     return InlineKeyboardMarkup(rows)
 
 WELCOME = (
-    "🏓 <b>Welcome to BUAS55!</b>\n\n"
-    "Your table tennis history and knowledge companion.\n\n"
-    "Discover the origins of the sport, learn about legendary players, "
-    "explore major championships, read about notable achievements and "
-    "understand the rules of the game.\n\n"
-    "Choose a category below to start exploring."
+    "👑 <b>BUAS55 PROMOTION 100%</b> 🔥\n\n"
+    "🎁 Bonus Member 100%\n"
+    "💰 Min Deposit 10RB\n"
+    "💸 Min Withdraw 30RB\n"
+    "⚡️ Deposit &amp; Withdraw Cepat\n"
+    "🎮 Ratusan Game Menarik\n\n"
+    "🚀 <b>Daftar &amp; Claim Sekarang!</b>"
 )
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
