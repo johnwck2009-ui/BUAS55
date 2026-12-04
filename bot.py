@@ -84,18 +84,6 @@ FACTS = [
 def home_keyboard():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("Gabung Sekarang", url="https://wde.la/bu5tg")],
-        [
-            InlineKeyboardButton("📜 History", callback_data="section:history"),
-            InlineKeyboardButton("👤 Players", callback_data="section:players"),
-        ],
-        [
-            InlineKeyboardButton("🏆 Championships", callback_data="section:championships"),
-            InlineKeyboardButton("📊 Records", callback_data="section:records"),
-        ],
-        [
-            InlineKeyboardButton("📖 Rules & Knowledge", callback_data="section:rules"),
-            InlineKeyboardButton("💡 Random Fact", callback_data="fact"),
-        ],
     ])
 
 def section_keyboard(section, page):
